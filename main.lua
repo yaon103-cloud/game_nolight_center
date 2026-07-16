@@ -54,54 +54,26 @@ end
 
 function love.draw()
     love.graphics.clear(0.04, 0.06, 0.12, 1)
-
     love.graphics.setLineWidth(4)
 
-    love.graphics.setColor(0.18, 0.20, 0.28, 1)
-    love.graphics.rectangle("fill", 0, 0, 1280, 320)
+    local rg = require("room_graphics")
 
-    love.graphics.setColor(0.12, 0.10, 0.15, 1)
-    love.graphics.rectangle("fill", 0, 320, 1280, 400)
+    -- draw order per spec
+    rg.drawRoomShell()
+    rg.drawAmbientDetails()
+    rg.drawTelescope()
+    rg.drawDoor()
+    rg.drawBreakerPanel()
+    rg.drawSocket()
+    rg.drawMonitorConsole()
+    rg.drawGenerator()
+    rg.drawLooseCable()
 
-    if lightVisible then
-        love.graphics.setColor(0.95, 0.85, 0.20, 0.04)
-        love.graphics.circle("fill", 640, 90, 130)
-        love.graphics.setColor(0.95, 0.85, 0.20, 0.07)
-        love.graphics.circle("fill", 640, 90, 90)
-        love.graphics.setColor(0.95, 0.85, 0.20, 0.10)
-        love.graphics.circle("fill", 640, 90, 55)
-    end
+    -- lamp glow (before lamp)
+    rg.drawLamp(640, 90, lightVisible)
 
-    love.graphics.setColor(0.90, 0.92, 0.70, 1)
-    love.graphics.circle("fill", 640, 90, 34)
-    if lightVisible then
-        love.graphics.setColor(0.95, 0.85, 0.20, 1)
-    else
-        love.graphics.setColor(0.12, 0.14, 0.18, 1)
-    end
-    love.graphics.circle("fill", 640, 90, 24)
-    love.graphics.setColor(0.60, 0.60, 0.60, 1)
-    love.graphics.rectangle("fill", 600, 110, 80, 16)
-
-    love.graphics.setColor(0.40, 0.42, 0.45, 1)
-    love.graphics.rectangle("fill", button.x, button.y, button.w, button.h)
-    love.graphics.setColor(0.20, 0.20, 0.20, 1)
-    local innerY = button.inner.y
-    if powerOn then
-        innerY = innerY + 3
-    end
-    love.graphics.rectangle("fill", button.inner.x, innerY, button.inner.w, button.inner.h)
-
-    love.graphics.setColor(0.28, 0.28, 0.30, 1)
-    love.graphics.line(640, 90, 640, 140)
-    love.graphics.line(640, 140, 1120, 140)
-    love.graphics.line(1120, 140, 1120, 260)
-
-    if button.hover then
-        love.graphics.setColor(0.95, 0.72, 0.18, 1)
-        love.graphics.setLineWidth(3)
-        love.graphics.rectangle("line", button.x, button.y, button.w, button.h)
-    end
+    -- button on top
+    rg.drawPowerButton(button, powerOn, button.hover)
 
     love.graphics.setColor(1, 1, 1, 1)
     love.graphics.print("Observatory room", 20, 20)
