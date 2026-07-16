@@ -1,6 +1,16 @@
 function love.load()
     love.window.setTitle("Blackout Observatory")
     love.window.setMode(1280, 720)
+    button = { x = 1120, y = 260, w = 52, h = 34, inner = { x = 1132, y = 272, w = 28, h = 10 }, hover = false }
+end
+
+function love.update(dt)
+    local mx, my = love.mouse.getPosition()
+    if mx >= button.x and mx <= button.x + button.w and my >= button.y and my <= button.y + button.h then
+        button.hover = true
+    else
+        button.hover = false
+    end
 end
 
 function love.draw()
@@ -22,14 +32,20 @@ function love.draw()
     love.graphics.rectangle("fill", 600, 110, 80, 16)
 
     love.graphics.setColor(0.40, 0.42, 0.45, 1)
-    love.graphics.rectangle("fill", 1120, 260, 52, 34)
+    love.graphics.rectangle("fill", button.x, button.y, button.w, button.h)
     love.graphics.setColor(0.20, 0.20, 0.20, 1)
-    love.graphics.rectangle("fill", 1132, 272, 28, 10)
+    love.graphics.rectangle("fill", button.inner.x, button.inner.y, button.inner.w, button.inner.h)
 
     love.graphics.setColor(0.28, 0.28, 0.30, 1)
     love.graphics.line(640, 90, 640, 140)
     love.graphics.line(640, 140, 1120, 140)
     love.graphics.line(1120, 140, 1120, 260)
+
+    if button.hover then
+        love.graphics.setColor(0.95, 0.72, 0.18, 1)
+        love.graphics.setLineWidth(3)
+        love.graphics.rectangle("line", button.x, button.y, button.w, button.h)
+    end
 
     love.graphics.setColor(1, 1, 1, 1)
     love.graphics.print("Observatory room", 20, 20)
