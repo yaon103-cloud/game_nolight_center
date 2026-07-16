@@ -2,6 +2,7 @@ function love.load()
     love.window.setTitle("Blackout Observatory")
     love.window.setMode(1280, 720)
     button = { x = 1120, y = 260, w = 52, h = 34, inner = { x = 1132, y = 272, w = 28, h = 10 }, hover = false }
+    powerOn = false
 end
 
 function love.update(dt)
@@ -10,6 +11,12 @@ function love.update(dt)
         button.hover = true
     else
         button.hover = false
+    end
+end
+
+function love.mousepressed(x, y, mouseButton)
+    if mouseButton == 1 and not powerOn and x >= button.x and x <= button.x + button.w and y >= button.y and y <= button.y + button.h then
+        powerOn = true
     end
 end
 
@@ -34,7 +41,11 @@ function love.draw()
     love.graphics.setColor(0.40, 0.42, 0.45, 1)
     love.graphics.rectangle("fill", button.x, button.y, button.w, button.h)
     love.graphics.setColor(0.20, 0.20, 0.20, 1)
-    love.graphics.rectangle("fill", button.inner.x, button.inner.y, button.inner.w, button.inner.h)
+    local innerY = button.inner.y
+    if powerOn then
+        innerY = innerY + 3
+    end
+    love.graphics.rectangle("fill", button.inner.x, innerY, button.inner.w, button.inner.h)
 
     love.graphics.setColor(0.28, 0.28, 0.30, 1)
     love.graphics.line(640, 90, 640, 140)
