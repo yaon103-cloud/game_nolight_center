@@ -5,4 +5,32 @@ end
 
 function love.draw()
     love.graphics.clear(0.04, 0.06, 0.12, 1)
+
+    love.graphics.setLineWidth(4)
+
+    love.graphics.setColor(0.18, 0.20, 0.28, 1)
+    love.graphics.rectangle("fill", 0, 0, 1280, 320)
+
+    love.graphics.setColor(0.12, 0.10, 0.15, 1)
+    love.graphics.rectangle("fill", 0, 320, 1280, 400)
+
+    love.graphics.setColor(0.90, 0.92, 0.70, 1)
+    love.graphics.circle("fill", 640, 90, 34)
+    love.graphics.setColor(0.12, 0.14, 0.18, 1)
+    love.graphics.circle("fill", 640, 90, 24)
+    love.graphics.setColor(0.60, 0.60, 0.60, 1)
+    love.graphics.rectangle("fill", 600, 110, 80, 16)
+
+    love.graphics.setColor(0.40, 0.42, 0.45, 1)
+    love.graphics.rectangle("fill", 1120, 260, 52, 34)
+    love.graphics.setColor(0.20, 0.20, 0.20, 1)
+    love.graphics.rectangle("fill", 1132, 272, 28, 10)
+
+    love.graphics.setColor(0.28, 0.28, 0.30, 1)
+    love.graphics.line(640, 90, 640, 140)
+    love.graphics.line(640, 140, 1120, 140)
+    love.graphics.line(1120, 140, 1120, 260)
+
+    love.graphics.setColor(1, 1, 1, 1)
+    love.graphics.print("Observatory room", 20, 20)
 end
