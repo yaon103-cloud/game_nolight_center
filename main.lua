@@ -33,7 +33,11 @@ function love.draw()
 
     love.graphics.setColor(0.90, 0.92, 0.70, 1)
     love.graphics.circle("fill", 640, 90, 34)
-    love.graphics.setColor(0.12, 0.14, 0.18, 1)
+    if powerOn then
+        love.graphics.setColor(0.95, 0.85, 0.20, 1)
+    else
+        love.graphics.setColor(0.12, 0.14, 0.18, 1)
+    end
     love.graphics.circle("fill", 640, 90, 24)
     love.graphics.setColor(0.60, 0.60, 0.60, 1)
     love.graphics.rectangle("fill", 600, 110, 80, 16)
