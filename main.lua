@@ -3,6 +3,8 @@ function love.load()
     love.window.setMode(1280, 720)
     button = { x = 1120, y = 260, w = 52, h = 34, inner = { x = 1132, y = 272, w = 28, h = 10 }, hover = false }
     powerOn = false
+    lightVisible = false
+    lightTimer = 0
 end
 
 function love.update(dt)
@@ -12,11 +14,41 @@ function love.update(dt)
     else
         button.hover = false
     end
+
+    if powerOn then
+        lightTimer = lightTimer + dt
+        if lightTimer < 0.08 then
+            lightVisible = true
+        elseif lightTimer < 0.15 then
+            lightVisible = false
+        elseif lightTimer < 0.25 then
+            lightVisible = true
+        elseif lightTimer < 0.34 then
+            lightVisible = false
+        else
+            lightVisible = true
+        end
+    else
+        -- when power is off, ensure timer and visibility reset
+        lightTimer = 0
+        lightVisible = false
+    end
 end
 
 function love.mousepressed(x, y, mouseButton)
-    if mouseButton == 1 and not powerOn and x >= button.x and x <= button.x + button.w and y >= button.y and y <= button.y + button.h then
+    if mouseButton ~= 1 then return end
+    if x < button.x or x > button.x + button.w or y < button.y or y > button.y + button.h then return end
+
+    if not powerOn then
+        -- turn on: start blink sequence
         powerOn = true
+        lightTimer = 0
+        lightVisible = true
+    else
+        -- turn off immediately, cancel any blinking
+        powerOn = false
+        lightTimer = 0
+        lightVisible = false
     end
 end
 
@@ -31,7 +63,7 @@ function love.draw()
     love.graphics.setColor(0.12, 0.10, 0.15, 1)
     love.graphics.rectangle("fill", 0, 320, 1280, 400)
 
-    if powerOn then
+    if lightVisible then
         love.graphics.setColor(0.95, 0.85, 0.20, 0.04)
         love.graphics.circle("fill", 640, 90, 130)
         love.graphics.setColor(0.95, 0.85, 0.20, 0.07)
@@ -42,7 +74,7 @@ function love.draw()
 
     love.graphics.setColor(0.90, 0.92, 0.70, 1)
     love.graphics.circle("fill", 640, 90, 34)
-    if powerOn then
+    if lightVisible then
         love.graphics.setColor(0.95, 0.85, 0.20, 1)
     else
         love.graphics.setColor(0.12, 0.14, 0.18, 1)
